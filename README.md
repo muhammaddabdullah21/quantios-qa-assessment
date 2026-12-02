@@ -15,5 +15,4 @@ npm run report
 
 ## 2. Postman
 Import `postman/Quantios_Watchlist.postman_collection.json`.
-Set `baseUrl`, `watchlistPath` (and `token` + enable the Authorization header if the API needs it).
-Run `watchlist_post` first, then `watchlist_get` (or use the Collection Runner).
+Run `watchlist_post` first, then `watchlist_get`
