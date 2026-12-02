@@ -8,26 +8,19 @@ interface Credentials {
   password: string;
 }
 
-function loadCredentials(): Credentials {
-  const parsed: unknown = JSON.parse(
-    readFileSync(resolve(__dirname, 'credentials.json'), 'utf8'),
-  );
-  if (
-    typeof parsed !== 'object' ||
-    parsed === null ||
-    !('username' in parsed) ||
-    typeof parsed.username !== 'string' ||
-    !('password' in parsed) ||
-    typeof parsed.password !== 'string' ||
-    !parsed.username ||
-    !parsed.password
-  ) {
-    throw new Error('tests/credentials.json must contain non-empty username and password strings.');
-  }
-  return { username: parsed.username, password: parsed.password };
+const credentials: Partial<Credentials> = JSON.parse(
+  readFileSync(resolve(__dirname, 'credentials.json'), 'utf8'),
+);
+if (
+  typeof credentials.username !== 'string' ||
+  !credentials.username ||
+  typeof credentials.password !== 'string' ||
+  !credentials.password
+) {
+  throw new Error('Update tests/credentials.json with a non-empty username and password before running tests.');
 }
 
-const { username: USERNAME, password: PASSWORD } = loadCredentials();
+const { username: USERNAME, password: PASSWORD } = credentials;
 
 async function startWithValidCredentials(login: LoginPage) {
   await login.goto();
