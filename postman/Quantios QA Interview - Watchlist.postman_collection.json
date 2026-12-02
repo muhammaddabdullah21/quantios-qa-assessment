@@ -1,0 +1,241 @@
+{
+  "info": {
+    "_postman_id": "470ddc8e-a1b0-4045-a9cf-c01c089b0967",
+    "name": "Quantios QA Interview - Watchlist",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60685044",
+    "_collection_link": "https://go.postman.co/collection/60685044-470ddc8e-a1b0-4045-a9cf-c01c089b0967?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "watchlist_post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200 or 201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
+              "pm.test('Response time < 2000ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "",
+              "if (pm.response.code === 200 || pm.response.code === 201) {",
+              "  let name;",
+              "  try { name = pm.response.json().name; } catch (e) {}",
+              "  if (!name) {",
+              "    try { name = JSON.parse(pm.request.body.raw).name; } catch (e) {}",
+              "  }",
+              "  if (name) { pm.collectionVariables.set('itemName', name); }",
+              "}",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "key": "origin",
+            "value": "https://qainterview.netlify.app"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://qainterview.netlify.app/dashboard.html"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-origin"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"username\": \"muhammad\",\n    \"symbol\": \"AAPL\",\n    \"name\": \"Apple Inc.\",\n    \"price\": 150.54,\n    \"change\": 0.5,\n    \"change_percent\": 0.5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/.netlify/functions/watchlist_post",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            ".netlify",
+            "functions",
+            "watchlist_post"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "watchlist_get",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Response time < 2000ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test('Body contains a list', () => {",
+              "  const b = pm.response.json();",
+              "  pm.expect(Array.isArray(b) || Object.values(b).some(Array.isArray)).to.be.true;",
+              "});",
+              "pm.test('Item created by watchlist_post is present', () => {",
+              "  pm.expect(pm.response.text()).to.include(pm.collectionVariables.get('itemName'));",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://qainterview.netlify.app/dashboard.html"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-origin"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/.netlify/functions/watchlist_get?username=muhammad",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            ".netlify",
+            "functions",
+            "watchlist_get"
+          ],
+          "query": [
+            {
+              "key": "username",
+              "value": "muhammad"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://qainterview.netlify.app"
+    },
+    {
+      "key": "itemName",
+      "value": "QA Test Item"
+    }
+  ]
+}
